@@ -5,11 +5,13 @@ Collected in the snow belt region of Michigan's Upper Peninsula, WADS is the fir
 Over 26 TB of multi modal data has been collected of which over 7 GB of LiDAR point clouds (3.6 billion points) have been labeled.
 
 
+
 ### Data ###
 
-The dataset follows the [semanticKITTI](www.semantic-kitti.org/dataset.html) format. Please refer to the directory structure described there.
+The dataset follows the [semanticKITTI](http://www.semantic-kitti.org/dataset.html) format. Please refer to the directory structure described there.
 
 Labeled sequences can be downloaded here [will be updated soon!]().
+
 
 
 ### License ###

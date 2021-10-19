@@ -8,10 +8,9 @@ Over 26 TB of multi modal data has been collected of which over 7 GB of LiDAR po
 
 ### Data ###
 
+Labeled sequences can be downloaded here [wads](https://digitalcommons.mtu.edu/wads/).
+
 The dataset follows the [semanticKITTI](http://www.semantic-kitti.org/dataset.html) format. Please refer to the directory structure described there.
-
-Labeled sequences can be downloaded here [will be updated soon!]().
-
 
 
 ### License ###

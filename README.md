@@ -1,6 +1,8 @@
 # ThermalTrack #
 
-![alt text](/images/system_diagram_1000.png)
+![alt text](/images/model_comparison.png)
+
+## Motivation ##
 
 Autonomous systems struggle in snow-covered environments where visual cues disappear and terrain properties become homogeneous. Traditional perception systems fail to leverage the most reliable navigation cues available in these conditions: the physical imprint of previously traversed paths. This research addresses the critical need for robust wheel track detection to enable safe winter autonomy.
 
@@ -12,9 +14,11 @@ Following existing tracks provides verified path stability through compacted sno
 
 We present a wheel track detection system that leverages RGB-Thermal (RGB-T) imaging, where thermal channels reveal critical temperature differentials between compacted tracks and loose snow - tracks exhibit higher thermal inertia and lower reflectivity, emitting stronger radiation signatures even in visually homogeneous conditions. By fusing these distinctive thermal patterns with RGB spatial information, our method reliably identifies navigable tracks, enabling robust path-following in complete white-out conditions where snow textures and terrain features become indistinguishable.
 
+![alt text](/images/system_diagram.png)
+
 ### Self-supervised learning ###
 
-![alt text](/images/selfsupervised_labels_500.png)
+![alt text](/images/selfsupervised_labels.png)
 
 * Get vehicle trajectories from recorded GNSS/LiDAR data
 * Calculate wheel track contact points from vehicle trajectories
@@ -22,7 +26,7 @@ We present a wheel track detection system that leverages RGB-Thermal (RGB-T) ima
 
 ### Image fusion ###
 
-![alt text](/images/image_fusion_400.png)
+![alt text](/images/image_fusion.png)
 
 * The RGB image and thermal image are downsampled to 512 x 512 pixels
 * Image alignment via a static homography transformation
@@ -30,7 +34,7 @@ We present a wheel track detection system that leverages RGB-Thermal (RGB-T) ima
 
 ### Encoder-decoder design ###
 
-![alt text](/images/neural_network_design_500.png)
+![alt text](/images/neural_network_design.png)
 
 * Use ResNet-18 as backbone of encoder
 * Attention Gates focus on wheel tracks by amplifying rare pixel classes (addressing severe class imbalance).
@@ -47,27 +51,23 @@ We present a wheel track detection system that leverages RGB-Thermal (RGB-T) ima
 * The designed neural network outputs a pixel-wise probability map
 * Each value ∈ [0,1] represents the predicted likelihood of the corresponding image pixel belonging to a wheel track
 
-### Overall performance ###
+## Ablation study ##
 
-![alt text](/images/model_comparison_1000.png)
+* Ablation study on thermal image 
 
-### Ablation study on thermal image ###
+![alt text](/images/ablation_study_rgbi.png)
 
-![alt text](/images/ablation_study_rgbi_600.png)
+* Ablation study on attention gate and atrous dilated block
 
-### Ablation study on attention gate and atrous dilated block ###
+![alt text](/images/ablation_study_pr_curve.png)
 
-![alt text](/images/ablation_study_pr_curve_600.png)
+## DataSet ##
 
-## Data ##
-
-We utilize [WADS](https://digitalcommons.mtu.edu/wads/), a specialized dataset designed for autonomous vehicles and robot research in inclement winter weather. WADS focuses exclusively on challenging conditions such as heavy snowfall and occasional white-out scenarios, providing a robust platform for testing and development. WADS comprises images captured across diverse conditions, encompassing variations in road surfaces, weather, lighting, and terrain types, etc. 
+We derived the [ThermalTrack](https://digitalcommons.mtu.edu/thermaltrack/) dataset by utilizing [WADS](https://digitalcommons.mtu.edu/wads/), a specialized dataset designed for autonomous vehicles and robot research in inclement winter weather. WADS focuses exclusively on challenging conditions such as heavy snowfall and occasional white-out scenarios, providing a robust platform for testing and development. WADS comprises images captured across diverse conditions, encompassing variations in road surfaces, weather, lighting, and terrain types, etc. 
 
 To enhance the robustness and generalization of our model, we performed dataset augmentation, including techniques including random flip, rotation, brightness, contrast, scaling, noise injection, and perspective change to simulate a wider variety of challenging road conditions and improve the model's ability to handle real-world variability. We augmented 951 images to 7608 in total for model training.
 
-* Training: 70%
-* Validation: 15%
-* Testing: 15%
+* Dataset can be download here [ThermalTrack](https://digitalcommons.mtu.edu/thermaltrack/)
 
 ## License ##
 

@@ -16,7 +16,7 @@ We present a wheel track detection system that leverages RGB-Thermal (RGB-T) ima
 
 ![alt text](/images/system_diagram.png)
 
-### Self-supervised learning ###
+1. Self-supervised learning
 
 ![alt text](/images/selfsupervised_labels.png)
 
@@ -24,7 +24,7 @@ We present a wheel track detection system that leverages RGB-Thermal (RGB-T) ima
 * Calculate wheel track contact points from vehicle trajectories
 * Project wheel track contact points to images as labels
 
-### Image fusion ###
+2. Image fusion
 
 ![alt text](/images/image_fusion.png)
 
@@ -32,7 +32,7 @@ We present a wheel track detection system that leverages RGB-Thermal (RGB-T) ima
 * Image alignment via a static homography transformation
 * Contrast Limited Adaptive Histogram Equalization (CLAHE) is applied to enhance the contrast of aligned images
 
-### Encoder-decoder design ###
+3. Encoder-decoder design
 
 ![alt text](/images/neural_network_design.png)
 
@@ -40,7 +40,7 @@ We present a wheel track detection system that leverages RGB-Thermal (RGB-T) ima
 * Attention Gates focus on wheel tracks by amplifying rare pixel classes (addressing severe class imbalance).
 * Atrous Convolutions preserve boundaries with multi-scale context. (handling spatial imbalance).
 
-### Model training and validation ###
+4. Model training and validation
 
 * 10 epochs with a batch size of 4 and an image size of 512 x 512
 * Adam optimizer with a learning rate scheduler starting at 1e-4
@@ -50,9 +50,6 @@ We present a wheel track detection system that leverages RGB-Thermal (RGB-T) ima
 
 * The designed neural network outputs a pixel-wise probability map
 * Each value ∈ [0,1] represents the predicted likelihood of the corresponding image pixel belonging to a wheel track
-
-## Ablation study ##
-
 * Ablation study on thermal image 
 
 ![alt text](/images/ablation_study_rgbi.png)
@@ -63,7 +60,7 @@ We present a wheel track detection system that leverages RGB-Thermal (RGB-T) ima
 
 ## DataSet ##
 
-We derived the [ThermalTrack](https://digitalcommons.mtu.edu/thermaltrack/) dataset by utilizing [WADS](https://digitalcommons.mtu.edu/wads/), a specialized dataset designed for autonomous vehicles and robot research in inclement winter weather. WADS focuses exclusively on challenging conditions such as heavy snowfall and occasional white-out scenarios, providing a robust platform for testing and development. WADS comprises images captured across diverse conditions, encompassing variations in road surfaces, weather, lighting, and terrain types, etc. 
+We derived our ThermalTrack dataset by utilizing [WADS](https://digitalcommons.mtu.edu/wads/), a specialized dataset designed for autonomous vehicles and robot research in inclement winter weather. WADS focuses exclusively on challenging conditions such as heavy snowfall and occasional white-out scenarios, providing a robust platform for testing and development. WADS comprises images captured across diverse conditions, encompassing variations in road surfaces, weather, lighting, and terrain types, etc. 
 
 To enhance the robustness and generalization of our model, we performed dataset augmentation, including techniques including random flip, rotation, brightness, contrast, scaling, noise injection, and perspective change to simulate a wider variety of challenging road conditions and improve the model's ability to handle real-world variability. We augmented 951 images to 7608 in total for model training.
 

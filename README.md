@@ -1,4 +1,4 @@
-# ThermalTrack #
+# WADS-3D #
 
 ![alt text](/images/wads_3d_dataset.png)
 ![alt text](/images/wads_3d_dataset_library.png)
